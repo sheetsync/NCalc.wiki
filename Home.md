@@ -10,8 +10,8 @@ For documentation here is the table of content:
 
 ## Simple expressions
 
-`  Expression e = new Expression("2 + 3 * 5");`
-  `Debug.Assert(17 == e.Evaluate());`
+    Expression e = new Expression("2 + 3 * 5");`
+    Debug.Assert(17 == e.Evaluate());
 
 ##Evaluates .NET data types
 
