@@ -15,28 +15,28 @@ For documentation here is the table of content:
 
 ##Evaluates .NET data types
 
-`  Debug.Assert(123456 == new Expression("123456").Evaluate()); // integers`
-  Debug.Assert(new DateTime(2001, 01, 01) == new Expression("#01/01/2001#").Evaluate()); // date and times`
-  Debug.Assert(123.456 == new Expression("123.456").Evaluate()); // floating point numbers`
-  Debug.Assert(true == new Expression("true").Evaluate()); // booleans`
-  Debug.Assert("azerty" == new Expression("'azerty'").Evaluate()); // strings`
+    Debug.Assert(123456 == new Expression("123456").Evaluate()); // integers`
+    Debug.Assert(new DateTime(2001, 01, 01) == new Expression("#01/01/2001#").Evaluate()); // date and times`
+    Debug.Assert(123.456 == new Expression("123.456").Evaluate()); // floating point numbers`
+    Debug.Assert(true == new Expression("true").Evaluate()); // booleans`
+    Debug.Assert("azerty" == new Expression("'azerty'").Evaluate()); // strings
 
 ##Handles mathematical functional from System.Math
 
-  `Debug.Assert(0 == new Expression("Sin(0)").Evaluate());
-  Debug.Assert(2 == new Expression("Sqrt(4)").Evaluate());
-  Debug.Assert(0 == new Expression("Tan(0)").Evaluate());`
+    Debug.Assert(0 == new Expression("Sin(0)").Evaluate());
+    Debug.Assert(2 == new Expression("Sqrt(4)").Evaluate());
+    Debug.Assert(0 == new Expression("Tan(0)").Evaluate());
 
 ##Evaluates custom functions
 
-  `Expression e = new Expression("SecretOperation(3, 6)");
-  e.EvaluateFunction += delegate(string name, FunctionArgs args)
-      {
-          if (name == "SecretOperation")
-              args.Result = (int)args.Parameters[0].Evaluate() + (int)args.Parameters[1].Evaluate();
-      };
-  
-  Debug.Assert(9 == e.Evaluate());`
+    Expression e = new Expression("SecretOperation(3, 6)");
+    e.EvaluateFunction += delegate(string name, FunctionArgs args)
+    {
+        if (name == "SecretOperation")
+            args.Result = (int)args.Parameters[0].Evaluate() + (int)args.Parameters[1].Evaluate();
+    };
+     
+    Debug.Assert(9 == e.Evaluate());`
 
 ##Handles unicode characters
 
@@ -47,15 +47,15 @@ For documentation here is the table of content:
 
 ##Define parameters, even dynamic or expressions
 
-  `Expression e = new Expression("Round(Pow([Pi], 2) + Pow([Pi2], 2) + [X], 2)");
-
-  e.Parameters["Pi2"] = new Expression("Pi * [Pi]");
-  e.Parameters["X"] = 10;
-
-  e.EvaluateParameter += delegate(string name, ParameterArgs args)
+    Expression e = new Expression("Round(Pow([Pi], 2) + Pow([Pi2], 2) + [X], 2)");
+    
+    e.Parameters["Pi2"] = new Expression("Pi * [Pi]");
+    e.Parameters["X"] = 10;
+    
+    e.EvaluateParameter += delegate(string name, ParameterArgs args)
     {
-      if (name == "Pi")
-      args.Result = 3.14;
+        if (name == "Pi")
+        args.Result = 3.14;
     };
 
-  Debug.Assert(117.07 == e.Evaluate());`
+    Debug.Assert(117.07 == e.Evaluate());
