@@ -2,8 +2,9 @@
 
 NCalc is a mathematical expressions evaluator in .NET. NCalc can parse any expression and evaluate the result, including static or dynamic parameters and custom functions.
 
-`var e = new Expression("2 + 3 * 5");`
-
+```csharp
+var e = new Expression ("2 + 3 * 5");`
+```
 # Update: May 2017
 
 NCalc has moved to GitHub due to the impending closure of CodePlex and has acquired a new maintainer.  I plan to initially make a number of performance improvements to NCalc, before adding some new functionality over the coming months.
@@ -11,21 +12,21 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
 # Functionality
 
 ## Simple expressions
-
+```csharp
     Debug.Assert(123456 == new Expression("123456").Evaluate()); // integers`
     Debug.Assert(new DateTime(2001, 01, 01) == new Expression("#01/01/2001#").Evaluate()); // date and times`
     Debug.Assert(123.456 == new Expression("123.456").Evaluate()); // floating point numbers`
     Debug.Assert(true == new Expression("true").Evaluate()); // booleans`
     Debug.Assert("azerty" == new Expression("'azerty'").Evaluate()); // strings
-
+```
 ##Handles mathematical functional from System.Math
-
+```csharp
     Debug.Assert(0 == new Expression("Sin(0)").Evaluate());
     Debug.Assert(2 == new Expression("Sqrt(4)").Evaluate());
     Debug.Assert(0 == new Expression("Tan(0)").Evaluate());
-
+```
 ##Evaluates custom functions
-
+```csharp
     Expression e = new Expression("SecretOperation(3, 6)");
     e.EvaluateFunction += delegate(string name, FunctionArgs args)
     {
@@ -34,16 +35,16 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
     };
      
     Debug.Assert(9 == e.Evaluate());`
-
+```
 ##Handles unicode characters
-
+```csharp
   `Debug.Assert("経済協力開発機構" == new Expression("'経済協力開発機構'").Evaluate());
   Debug.Assert("Hello" == new Expression(@"'\u0048\u0065\u006C\u006C\u006F'").Evaluate());
   Debug.Assert("だ" == new Expression(@"'\u3060'").Evaluate());
   Debug.Assert("\u0100" == new Expression(@"'\u0100'").Evaluate());`
-
+```
 ##Define parameters, even dynamic or expressions
-
+```csharp
     Expression e = new Expression("Round(Pow([Pi], 2) + Pow([Pi2], 2) + [X], 2)");
     
     e.Parameters["Pi2"] = new Expression("Pi * [Pi]");
@@ -56,3 +57,4 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
     };
 
     Debug.Assert(117.07 == e.Evaluate());
+```
