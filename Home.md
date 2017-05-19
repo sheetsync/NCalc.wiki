@@ -7,7 +7,9 @@ var e = new Expression ("2 + 3 * 5");
 ```
 # Update: May 2017
 
-NCalc has moved to GitHub due to the impending closure of CodePlex and has acquired a new maintainer.  I plan to initially make a number of performance improvements to NCalc, before adding some new functionality over the coming months.
+Exciting news!  NCalc has moved to GitHub due to the impending closure of CodePlex and has acquired a new maintainer.  I plan to initially make a number of performance improvements to NCalc, before adding some new functionality over the coming months.
+
+Please send me a message if you have ideas, comments or requests for functionality.
 
 # Functionality
 
