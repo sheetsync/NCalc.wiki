@@ -39,7 +39,7 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
 ```
 ## Handles unicode characters
 ```csharp
-  `Debug.Assert("経済協力開発機構" == new Expression("'経済協力開発機構'").Evaluate());
+  Debug.Assert("経済協力開発機構" == new Expression("'経済協力開発機構'").Evaluate());
   Debug.Assert("Hello" == new Expression(@"'\u0048\u0065\u006C\u006C\u006F'").Evaluate());
   Debug.Assert("だ" == new Expression(@"'\u3060'").Evaluate());
   Debug.Assert("\u0100" == new Expression(@"'\u0100'").Evaluate());`
