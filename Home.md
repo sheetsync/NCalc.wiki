@@ -2,18 +2,15 @@
 
 NCalc is a mathematical expressions evaluator in .NET. NCalc can parse any expression and evaluate the result, including static or dynamic parameters and custom functions.
 
-For additional information on the technique we used to create this framework please read this article: [http://www.codeproject.com/KB/recipes/sota_expression_evaluator.aspx](http://www.codeproject.com/KB/recipes/sota_expression_evaluator.aspx).
+`var e = new Expression("2 + 3 * 5");`
 
-For documentation here is the table of content:
+# Update: May 2017
+
+NCalc has moved to GitHub due to the impending closure of CodePlex and has acquired a new maintainer.  I plan to initially make a number of performance improvements to NCalc, before adding some new functionality over the coming months.
 
 # Functionality
 
 ## Simple expressions
-
-    Expression e = new Expression("2 + 3 * 5");`
-    Debug.Assert(17 == e.Evaluate());
-
-##Evaluates .NET data types
 
     Debug.Assert(123456 == new Expression("123456").Evaluate()); // integers`
     Debug.Assert(new DateTime(2001, 01, 01) == new Expression("#01/01/2001#").Evaluate()); // date and times`
