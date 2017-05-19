@@ -3,7 +3,7 @@
 NCalc is a mathematical expressions evaluator in .NET. NCalc can parse any expression and evaluate the result, including static or dynamic parameters and custom functions.
 
 ```csharp
-var e = new Expression ("2 + 3 * 5");`
+var e = new Expression ("2 + 3 * 5");
 ```
 # Update: May 2017
 
@@ -19,13 +19,14 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
     Debug.Assert(true == new Expression("true").Evaluate()); // booleans`
     Debug.Assert("azerty" == new Expression("'azerty'").Evaluate()); // strings
 ```
-##Handles mathematical functional from System.Math
+
+## Handles mathematical functional from System.Math
 ```csharp
     Debug.Assert(0 == new Expression("Sin(0)").Evaluate());
     Debug.Assert(2 == new Expression("Sqrt(4)").Evaluate());
     Debug.Assert(0 == new Expression("Tan(0)").Evaluate());
 ```
-##Evaluates custom functions
+## Evaluates custom functions
 ```csharp
     Expression e = new Expression("SecretOperation(3, 6)");
     e.EvaluateFunction += delegate(string name, FunctionArgs args)
@@ -36,14 +37,14 @@ NCalc has moved to GitHub due to the impending closure of CodePlex and has acqui
      
     Debug.Assert(9 == e.Evaluate());`
 ```
-##Handles unicode characters
+## Handles unicode characters
 ```csharp
   `Debug.Assert("経済協力開発機構" == new Expression("'経済協力開発機構'").Evaluate());
   Debug.Assert("Hello" == new Expression(@"'\u0048\u0065\u006C\u006C\u006F'").Evaluate());
   Debug.Assert("だ" == new Expression(@"'\u3060'").Evaluate());
   Debug.Assert("\u0100" == new Expression(@"'\u0100'").Evaluate());`
 ```
-##Define parameters, even dynamic or expressions
+## Define parameters, even dynamic or expressions
 ```csharp
     Expression e = new Expression("Round(Pow([Pi], 2) + Pow([Pi2], 2) + [X], 2)");
     
